@@ -3,6 +3,7 @@ import weatherImg from "@/assets/project-weather.jpg";
 import todoImg from "@/assets/project-todo.jpg";
 import ecomImg from "@/assets/project-ecommerce.jpg";
 import portfolioImg from "@/assets/project-portfolio.jpg";
+import { Reveal } from "./Reveal";
 
 const projects = [
   {
