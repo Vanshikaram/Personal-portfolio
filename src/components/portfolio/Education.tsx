@@ -1,4 +1,5 @@
 import { GraduationCap } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 const timeline = [
   {
@@ -26,22 +27,25 @@ const timeline = [
 
 export function Education() {
   return (
-    <section id="education" className="py-24 sm:py-32">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-14">
-          <p className="text-sm font-medium uppercase tracking-widest text-primary-glow mb-4">
-            Education
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl font-bold leading-tight">
-            The path so{" "}
-            <span className="text-gradient">far.</span>
-          </h2>
-        </div>
+    <section id="education" className="py-24 sm:py-32 relative">
+      <div aria-hidden className="orb orb-a !opacity-25" />
+      <div className="container mx-auto px-6 relative">
+        <Reveal>
+          <div className="max-w-3xl mb-14">
+            <p className="text-sm font-medium uppercase tracking-widest text-primary-glow mb-4">
+              Education
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl font-bold leading-tight">
+              The path so{" "}
+              <span className="text-gradient">far.</span>
+            </h2>
+          </div>
+        </Reveal>
 
         <ol className="relative border-l border-border ml-3 space-y-10">
           {timeline.map((t, i) => (
-            <li key={i} className="pl-8 relative">
-              <span className="absolute -left-[11px] top-1 grid place-items-center h-5 w-5 rounded-full bg-gradient-primary shadow-glow">
+            <Reveal key={i} delay={i * 100} as="li" className="pl-8 relative block">
+              <span className="absolute -left-[11px] top-1 grid place-items-center h-5 w-5 rounded-full bg-gradient-primary shadow-glow animate-glow-pulse">
                 <GraduationCap className="w-3 h-3 text-primary-foreground" />
               </span>
               <div className="bento-card p-6">
@@ -52,7 +56,7 @@ export function Education() {
                 <p className="text-sm text-muted-foreground mb-3">{t.place}</p>
                 <p className="text-muted-foreground leading-relaxed">{t.detail}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

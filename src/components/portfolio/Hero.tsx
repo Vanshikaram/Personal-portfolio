@@ -16,6 +16,11 @@ export function Hero() {
         height={1080}
         className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-screen pointer-events-none"
       />
+      {/* Animated floating orbs */}
+      <div aria-hidden className="orb orb-a" />
+      <div aria-hidden className="orb orb-b" />
+      <div aria-hidden className="orb orb-c" />
+      <div aria-hidden className="absolute inset-0 grid-bg opacity-[0.18] pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background pointer-events-none" />
 
       <div className="container relative mx-auto px-6 grid lg:grid-cols-12 gap-10 items-center">
@@ -26,7 +31,7 @@ export function Hero() {
           </span>
           <h1 className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight">
             Hi, I'm{" "}
-            <span className="text-gradient">Shivansh</span>
+            <span className="text-gradient">Vanshika</span>
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-xl">
             B.Tech Student <span className="text-foreground/60">·</span> Full Stack Developer{" "}
@@ -65,11 +70,11 @@ export function Hero() {
                     <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
                   </div>
-                  <span className="text-xs text-muted-foreground font-mono">~/shivansh</span>
+                  <span className="text-xs text-muted-foreground font-mono">~/vanshika</span>
                 </div>
                 <pre className="text-xs sm:text-sm font-mono leading-relaxed text-muted-foreground">
 {`const dev = {
-  name: 'Shivansh',
+  name: 'Vanshika',
   role: 'Full Stack Dev',
   stack: ['React', 'Node',
           'MongoDB', 'TS'],
