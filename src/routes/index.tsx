@@ -11,13 +11,13 @@ import { Footer } from "@/components/portfolio/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Shivansh — B.Tech CS Student & Full Stack Developer" },
+      { title: "Vanshika Karamchandani — B.Tech CS Student & Full Stack Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Shivansh — a B.Tech Computer Science student and Full Stack Developer building modern web experiences with React, Node.js, and MongoDB.",
+          "Portfolio of Vanshika Karamchandani — a B.Tech Computer Science student and Full Stack Developer building modern web experiences with React, Node.js, and MongoDB.",
       },
-      { property: "og:title", content: "Shivansh — Full Stack Developer" },
+      { property: "og:title", content: "Vanshika Karamchandani — Full Stack Developer" },
       {
         property: "og:description",
         content: "B.Tech CS student crafting clean, modern, animated web applications.",
