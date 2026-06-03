@@ -1,4 +1,5 @@
 import { GraduationCap } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 const timeline = [
   {
