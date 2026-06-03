@@ -139,17 +139,37 @@
 }
 
 @utility bento-card {
-  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+  position: relative;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--surface-elevated) 85%, transparent), color-mix(in oklab, var(--surface) 75%, transparent));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+}
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, oklch(0.72 0.18 277 / 0.4), transparent 40%, transparent 60%, oklch(0.72 0.18 300 / 0.3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 .bento-card:hover {
-  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+  transform: translateY(-4px);
+  box-shadow: 0 30px 80px -20px oklch(0.58 0.22 277 / 0.45), 0 0 0 1px oklch(0.72 0.18 277 / 0.15);
 }
+.bento-card:hover::before { opacity: 1; }
+
 
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @utility bg-gradient-primary { background: var(--gradient-primary); }
@@ -167,7 +187,86 @@
   0%, 100% { opacity: 0.6; }
   50% { opacity: 1; }
 }
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 25px) scale(0.95); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
 
 @utility animate-fade-up { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @utility animate-float { animation: float 6s ease-in-out infinite; }
 @utility animate-glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
+
+@utility shadow-glow-strong {
+  box-shadow: 0 30px 80px -20px oklch(0.58 0.22 277 / 0.7), 0 0 0 1px oklch(0.72 0.18 277 / 0.3);
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Floating gradient orbs */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 0;
+  animation: orb-drift 18s ease-in-out infinite;
+}
+.orb-a {
+  top: -120px;
+  left: -100px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, oklch(0.58 0.22 277 / 0.8), transparent 70%);
+}
+.orb-b {
+  top: 30%;
+  right: -140px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, oklch(0.72 0.18 300 / 0.7), transparent 70%);
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+.orb-c {
+  bottom: -160px;
+  left: 30%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, oklch(0.65 0.2 250 / 0.55), transparent 70%);
+  animation-delay: -12s;
+  animation-duration: 26s;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::selection {
+  background: oklch(0.58 0.22 277 / 0.4);
+  color: var(--color-foreground);
+}
+
+/* Custom scrollbar */
+html { scrollbar-color: oklch(0.4 0.1 280) transparent; }
+
