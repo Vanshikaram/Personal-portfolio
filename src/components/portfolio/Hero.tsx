@@ -1,7 +1,49 @@
-import { ArrowRight, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Mail, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 
+const roles = [
+  "Full Stack Developer",
+  "B.Tech CS Student",
+  "Problem Solver",
+  "React Enthusiast",
+];
+
+function useTyping(words: string[], typeSpeed = 80, pause = 1400) {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = words[i % words.length];
+    if (!deleting && text === current) {
+      const t = setTimeout(() => setDeleting(true), pause);
+      return () => clearTimeout(t);
+    }
+    if (deleting && text === "") {
+      setDeleting(false);
+      setI((p) => (p + 1) % words.length);
+      return;
+    }
+    const t = setTimeout(
+      () => {
+        setText(
+          deleting
+            ? current.slice(0, text.length - 1)
+            : current.slice(0, text.length + 1)
+        );
+      },
+      deleting ? typeSpeed / 2 : typeSpeed
+    );
+    return () => clearTimeout(t);
+  }, [text, deleting, i, words, typeSpeed, pause]);
+
+  return text;
+}
+
 export function Hero() {
+  const typed = useTyping(roles);
+
   return (
     <section
       id="home"
@@ -16,7 +58,6 @@ export function Hero() {
         height={1080}
         className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-screen pointer-events-none"
       />
-      {/* Animated floating orbs */}
       <div aria-hidden className="orb orb-a" />
       <div aria-hidden className="orb orb-b" />
       <div aria-hidden className="orb orb-c" />
@@ -30,24 +71,31 @@ export function Hero() {
             Available for internships & freelance
           </span>
           <h1 className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight">
-            Hi, I'm{" "}
-            <span className="text-gradient">Vanshika</span>
+            Hi, I'm <span className="text-gradient">Vanshika</span>
           </h1>
-          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-xl">
-            B.Tech Student <span className="text-foreground/60">·</span> Full Stack Developer{" "}
-            <span className="text-foreground/60">·</span> Problem Solver
+          <p className="mt-6 text-lg sm:text-2xl text-muted-foreground max-w-xl min-h-[2.25rem]">
+            <span className="text-foreground font-medium">{typed}</span>
+            <span className="inline-block w-[2px] h-5 sm:h-6 ml-1 bg-primary-glow align-middle animate-glow-pulse" />
           </p>
           <p className="mt-4 text-base text-muted-foreground max-w-xl">
-            I design and build modern web experiences with a focus on clean code, thoughtful
-            interactions, and performance.
+            I design and build modern web experiences with a focus on clean code,
+            thoughtful interactions, and performance.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow hover:scale-[1.02] transition-transform"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow hover:shadow-glow-strong hover:scale-[1.03] transition-all"
             >
               View Projects
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="/resume.pdf"
+              download
+              className="group inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold hover:border-primary/40 hover:-translate-y-0.5 transition-all"
+            >
+              <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+              Download Resume
             </a>
             <a
               href="#contact"
