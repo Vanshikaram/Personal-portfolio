@@ -2,11 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
+import { Stats } from "@/components/portfolio/Stats";
 import { Skills } from "@/components/portfolio/Skills";
 import { Projects } from "@/components/portfolio/Projects";
 import { Education } from "@/components/portfolio/Education";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
+import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
+import { BackToTop } from "@/components/portfolio/BackToTop";
+import { PageLoader } from "@/components/portfolio/PageLoader";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,16 +34,20 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
+      <PageLoader />
+      <ScrollProgress />
       <Nav />
       <main>
         <Hero />
         <About />
+        <Stats />
         <Skills />
         <Projects />
         <Education />
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }

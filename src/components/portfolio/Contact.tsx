@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
+import { Github, Linkedin, Loader2, Mail, Phone, Send } from "lucide-react";
 import { useState } from "react";
 import { Reveal } from "./Reveal";
 
@@ -9,8 +9,35 @@ const channels = [
   { icon: Github, label: "GitHub", value: "@Vanshikaram", href: "https://github.com/Vanshikaram" },
 ];
 
+type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
+
+function validate(values: Record<string, string>): Errors {
+  const errors: Errors = {};
+  const name = values.name?.trim() ?? "";
+  const email = values.email?.trim() ?? "";
+  const subject = values.subject?.trim() ?? "";
+  const message = values.message?.trim() ?? "";
+
+  if (name.length < 2) errors.name = "Please enter your name (2+ characters).";
+  else if (name.length > 80) errors.name = "Name is too long.";
+
+  if (!email) errors.email = "Email is required.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a valid email.";
+  else if (email.length > 200) errors.email = "Email is too long.";
+
+  if (subject.length < 3) errors.subject = "Subject must be at least 3 characters.";
+  else if (subject.length > 120) errors.subject = "Subject is too long.";
+
+  if (message.length < 10) errors.message = "Message should be at least 10 characters.";
+  else if (message.length > 2000) errors.message = "Message is too long (2000 max).";
+
+  return errors;
+}
+
 export function Contact() {
-  const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+
   return (
     <section id="contact" className="py-24 sm:py-32 relative">
       <div aria-hidden className="orb orb-b !opacity-40" />
@@ -53,37 +80,62 @@ export function Contact() {
 
           <Reveal delay={120} className="lg:col-span-3">
             <form
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
-                setSent(true);
-                setTimeout(() => setSent(false), 3500);
-                (e.currentTarget as HTMLFormElement).reset();
+                const form = e.currentTarget;
+                const fd = new FormData(form);
+                const values = Object.fromEntries(fd.entries()) as Record<string, string>;
+                const next = validate(values);
+                setErrors(next);
+                if (Object.keys(next).length > 0) return;
+                setStatus("sending");
+                setTimeout(() => {
+                  setStatus("sent");
+                  form.reset();
+                  setTimeout(() => setStatus("idle"), 3500);
+                }, 1100);
               }}
               className="bento-card p-7 sm:p-9 space-y-5"
             >
               <div className="grid sm:grid-cols-2 gap-5">
-                <Field label="Name" name="name" placeholder="Your name" />
-                <Field label="Email" name="email" type="email" placeholder="you@email.com" />
+                <Field label="Name" name="name" placeholder="Your name" error={errors.name} />
+                <Field label="Email" name="email" type="email" placeholder="you@email.com" error={errors.email} />
               </div>
-              <Field label="Subject" name="subject" placeholder="What's it about?" />
+              <Field label="Subject" name="subject" placeholder="What's it about?" error={errors.subject} />
               <div>
                 <label className="block text-xs uppercase tracking-wider text-muted-foreground mb-2">
                   Message
                 </label>
                 <textarea
                   name="message"
-                  required
                   rows={5}
                   placeholder="Tell me a bit about your project..."
-                  className="w-full rounded-xl bg-surface-elevated border border-border px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 transition resize-none"
+                  className={`w-full rounded-xl bg-surface-elevated border px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 transition resize-none ${
+                    errors.message
+                      ? "border-destructive/70 focus:ring-destructive/30"
+                      : "border-border focus:border-primary/60 focus:ring-primary/20"
+                  }`}
                 />
+                {errors.message && (
+                  <p className="mt-1.5 text-xs text-destructive">{errors.message}</p>
+                )}
               </div>
               <button
                 type="submit"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow hover:shadow-glow-strong hover:scale-[1.03] active:scale-[0.98] transition-all"
+                disabled={status === "sending"}
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow hover:shadow-glow-strong hover:scale-[1.03] active:scale-[0.98] disabled:opacity-70 disabled:hover:scale-100 transition-all"
               >
-                <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                {sent ? "Message sent — thanks!" : "Send message"}
+                {status === "sending" ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                )}
+                {status === "sent"
+                  ? "Message sent — thanks!"
+                  : status === "sending"
+                  ? "Sending..."
+                  : "Send message"}
               </button>
             </form>
           </Reveal>
@@ -98,11 +150,13 @@ function Field({
   name,
   type = "text",
   placeholder,
+  error,
 }: {
   label: string;
   name: string;
   type?: string;
   placeholder?: string;
+  error?: string;
 }) {
   return (
     <div>
@@ -112,10 +166,15 @@ function Field({
       <input
         name={name}
         type={type}
-        required
         placeholder={placeholder}
-        className="w-full rounded-xl bg-surface-elevated border border-border px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 transition"
+        aria-invalid={!!error}
+        className={`w-full rounded-xl bg-surface-elevated border px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 transition ${
+          error
+            ? "border-destructive/70 focus:ring-destructive/30"
+            : "border-border focus:border-primary/60 focus:ring-primary/20"
+        }`}
       />
+      {error && <p className="mt-1.5 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

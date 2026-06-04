@@ -1,4 +1,4 @@
-import { Code2, GraduationCap, Rocket } from "lucide-react";
+import { Code2, GraduationCap, Rocket, Sparkles } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 export function About() {
@@ -23,16 +23,17 @@ export function About() {
             <article className="bento-card p-7 h-full">
               <div className="flex items-center gap-3 text-primary-glow mb-4">
                 <GraduationCap className="w-5 h-5" />
-                <span className="text-sm font-medium">Education</span>
+                <span className="text-sm font-medium">Who I am</span>
               </div>
               <h3 className="font-display text-2xl font-semibold mb-3">
-                B.Tech in Computer Science
+                Hi, I'm Vanshika — a Computer Science undergrad.
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                I'm currently pursuing my Bachelor's degree in Computer Science, where I'm deep-diving
-                into algorithms, system design, and modern web engineering. Outside the classroom, I
-                spend my time shipping side projects, contributing to small open-source repos, and
-                exploring the corners of the JavaScript ecosystem.
+                I'm a Computer Science student passionate about web development,
+                problem solving, and building real-world applications. I enjoy working
+                with JavaScript, React, Node.js, and MongoDB, and I continuously learn
+                new technologies and build projects that strengthen my development
+                skills.
               </p>
             </article>
           </Reveal>
@@ -44,8 +45,9 @@ export function About() {
                 <span className="text-sm font-medium">Goals</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                To grow into a thoughtful product engineer — someone who writes solid code,
-                cares deeply about UX, and ships things people genuinely love using.
+                To grow into a thoughtful product engineer — someone who writes solid
+                code, cares deeply about UX, and ships things people genuinely love
+                using.
               </p>
             </article>
           </Reveal>
@@ -57,8 +59,8 @@ export function About() {
                 <span className="text-sm font-medium">Focus</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                Full-stack development with React, Node, and MongoDB — with a soft spot for
-                animated, well-typed, accessible UIs.
+                Full-stack development with the MERN stack and TypeScript — with a
+                soft spot for animated, accessible, well-typed UIs.
               </p>
             </article>
           </Reveal>
@@ -66,14 +68,14 @@ export function About() {
           <Reveal delay={180} className="md:col-span-2">
             <article className="bento-card p-7 h-full">
               <div className="flex items-center gap-3 text-primary-glow mb-4">
-                <Rocket className="w-5 h-5" />
+                <Sparkles className="w-5 h-5" />
                 <span className="text-sm font-medium">What drives me</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                I love the moment a blank file becomes a real product. Web development sits at the
-                intersection of logic and craft — the perfect playground for someone who enjoys
-                solving hard problems and obsessing over the small details that make software feel
-                great.
+                I love the moment a blank file becomes a real product. Web
+                development sits at the intersection of logic and craft — the perfect
+                playground for someone who enjoys solving hard problems and obsessing
+                over the small details that make software feel great.
               </p>
             </article>
           </Reveal>
