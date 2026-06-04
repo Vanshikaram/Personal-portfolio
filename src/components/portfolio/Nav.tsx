@@ -30,7 +30,7 @@ export function Nav() {
           }`}
         >
           <a href="#home" className="font-display font-bold text-lg tracking-tight">
-            <span className="text-gradient">Shivansh</span>
+            <span className="text-gradient">Vanshika</span>
             <span className="text-primary">.</span>
           </a>
           <ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
