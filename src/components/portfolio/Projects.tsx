@@ -10,36 +10,36 @@ const projects = [
   {
     title: "Weather Dashboard",
     description:
-      "A responsive weather app showing real-time conditions, hourly forecasts, and 7-day trends with clean data visualizations and location search.",
+      "A real-time weather application that fetches live data from the OpenWeather API to display current conditions, temperature trends, and multi-day forecasts. Features responsive design, city search, and clean data visualizations — built with vanilla web technologies to strengthen core JavaScript and DOM manipulation skills.",
     image: weatherImg,
-    tech: ["React", "JavaScript", "Chart.js", "Tailwind"],
+    tech: ["HTML", "CSS", "JavaScript", "OpenWeather API"],
     github: "https://github.com/Vanshikaram",
     demo: "#",
   },
   {
-    title: "To-Do Application",
+    title: "TaskFlow To-Do Application",
     description:
-      "Minimal task manager with drag-and-drop ordering, filters by status, and persistent local storage — focused on keyboard speed and zero friction.",
+      "A full-stack productivity app with task creation, completion tracking, priority levels, and real-time updates. Features a clean React-based UI with MongoDB persistence and a Node.js REST API — designed for zero-friction task management with responsive design across all devices.",
     image: todoImg,
-    tech: ["React", "TypeScript", "Tailwind"],
+    tech: ["React", "Node.js", "MongoDB"],
     github: "https://github.com/Vanshikaram",
     demo: "#",
   },
   {
-    title: "E-Commerce Website",
+    title: "E-Commerce Platform",
     description:
-      "Full-stack MERN storefront with product catalog, search & filters, cart, secure JWT auth, Stripe checkout, and an admin dashboard for inventory.",
+      "A full-stack online store with product catalog, category filtering, shopping cart, user authentication, and order management. Built with the MERN stack to deliver a seamless shopping experience with a responsive React frontend and a robust Node.js backend handling data and secure transactions.",
     image: ecomImg,
-    tech: ["React", "Node.js", "Express", "MongoDB"],
+    tech: ["React", "Node.js", "MongoDB"],
     github: "https://github.com/Vanshikaram",
     demo: "#",
   },
   {
-    title: "Portfolio Website",
+    title: "Personal Portfolio Website",
     description:
-      "This site — a hand-crafted personal portfolio with a bento layout, glassmorphism, scroll-reveal motion, and a fully responsive dark theme.",
+      "A hand-crafted portfolio showcasing projects, skills, and experience with a modern dark theme, glassmorphism cards, and scroll-reveal animations. Built entirely with HTML, CSS, and JavaScript to demonstrate deep understanding of the web fundamentals beyond frameworks — fully responsive and recruiter-ready.",
     image: portfolioImg,
-    tech: ["React", "TypeScript", "Tailwind"],
+    tech: ["HTML", "CSS", "JavaScript"],
     github: "https://github.com/Vanshikaram",
     demo: "#",
   },
