@@ -13,8 +13,9 @@ const projects = [
       "A real-time weather application that fetches live data from the OpenWeather API to display current conditions, temperature trends, and multi-day forecasts. Features responsive design, city search, and clean data visualizations — built with vanilla web technologies to strengthen core JavaScript and DOM manipulation skills.",
     image: weatherImg,
     tech: ["HTML", "CSS", "JavaScript", "OpenWeather API"],
-    github: "https://github.com/Vanshikaram",
-    demo: "#",
+    github: null,
+    demo: null,
+    status: "In Progress",
   },
   {
     title: "TaskFlow To-Do Application",
@@ -22,8 +23,9 @@ const projects = [
       "A full-stack productivity app with task creation, completion tracking, priority levels, and real-time updates. Features a clean React-based UI with MongoDB persistence and a Node.js REST API — designed for zero-friction task management with responsive design across all devices.",
     image: todoImg,
     tech: ["React", "Node.js", "MongoDB"],
-    github: "https://github.com/Vanshikaram",
-    demo: "#",
+    github: null,
+    demo: null,
+    status: "Coming Soon",
   },
   {
     title: "E-Commerce Platform",
@@ -31,8 +33,9 @@ const projects = [
       "A full-stack online store with product catalog, category filtering, shopping cart, user authentication, and order management. Built with the MERN stack to deliver a seamless shopping experience with a responsive React frontend and a robust Node.js backend handling data and secure transactions.",
     image: ecomImg,
     tech: ["React", "Node.js", "MongoDB"],
-    github: "https://github.com/Vanshikaram",
-    demo: "#",
+    github: null,
+    demo: null,
+    status: "Coming Soon",
   },
   {
     title: "Personal Portfolio Website",
@@ -40,12 +43,36 @@ const projects = [
       "A hand-crafted portfolio showcasing projects, skills, and experience with a modern dark theme, glassmorphism cards, and scroll-reveal animations. Built entirely with HTML, CSS, and JavaScript to demonstrate deep understanding of the web fundamentals beyond frameworks — fully responsive and recruiter-ready.",
     image: portfolioImg,
     tech: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Vanshikaram",
-    demo: "#",
+    github: null,
+    demo: null,
+    status: "Live",
   },
 ];
 
 const ALL = "All";
+
+function StatusBadge({ status }: { status: string }) {
+  const isLive = status === "Live";
+  const isProgress = status === "In Progress";
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border ${
+        isLive
+          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+          : isProgress
+          ? "bg-amber-500/10 border-amber-500/30 text-amber-400"
+          : "bg-slate-500/10 border-slate-500/30 text-slate-400"
+      }`}
+    >
+      <span
+        className={`inline-block h-1.5 w-1.5 rounded-full ${
+          isLive ? "bg-emerald-400 animate-pulse" : isProgress ? "bg-amber-400" : "bg-slate-400"
+        }`}
+      />
+      {status}
+    </span>
+  );
+}
 
 export function Projects() {
   const allTech = useMemo(() => {
@@ -115,6 +142,9 @@ export function Projects() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute top-4 right-4">
+                    <StatusBadge status={p.status} />
+                  </div>
                 </div>
                 <div className="p-7 flex-1 flex flex-col">
                   <h3 className="font-display text-2xl font-semibold mb-2">{p.title}</h3>
@@ -130,22 +160,38 @@ export function Projects() {
                     ))}
                   </div>
                   <div className="mt-auto flex flex-wrap gap-3">
-                    <a
-                      href={p.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-2 text-sm hover:border-primary/60 hover:text-primary-glow hover:-translate-y-0.5 transition-all"
-                    >
-                      <Github className="w-4 h-4" />
-                      GitHub
-                    </a>
-                    <a
-                      href={p.demo}
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:shadow-glow-strong hover:scale-[1.04] active:scale-[0.98] transition-all"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      Live Demo
-                    </a>
+                    {p.github ? (
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-2 text-sm hover:border-primary/60 hover:text-primary-glow hover:-translate-y-0.5 transition-all"
+                      >
+                        <Github className="w-4 h-4" />
+                        GitHub
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-surface-elevated/40 px-4 py-2 text-sm text-muted-foreground/60 cursor-not-allowed select-none">
+                        <Github className="w-4 h-4 opacity-40" />
+                        GitHub
+                      </span>
+                    )}
+                    {p.demo ? (
+                      <a
+                        href={p.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:shadow-glow-strong hover:scale-[1.04] active:scale-[0.98] transition-all"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        Live Demo
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-surface-elevated/40 px-4 py-2 text-sm text-muted-foreground/60 cursor-not-allowed select-none">
+                        <ExternalLink className="w-4 h-4 opacity-40" />
+                        Coming Soon
+                      </span>
+                    )}
                   </div>
                 </div>
               </article>
@@ -161,3 +207,4 @@ export function Projects() {
     </section>
   );
 }
+
