@@ -59,7 +59,7 @@
   --secondary: oklch(0.24 0.06 280);
   --secondary-foreground: oklch(0.97 0.01 280);
   --muted: oklch(0.22 0.05 280);
-  --muted-foreground: oklch(0.7 0.03 280);
+  --muted-foreground: oklch(0.78 0.025 280);
   --accent: oklch(0.72 0.18 277);
   --accent-foreground: oklch(0.13 0.04 280);
 
@@ -94,7 +94,7 @@
   --secondary: oklch(0.24 0.06 280);
   --secondary-foreground: oklch(0.97 0.01 280);
   --muted: oklch(0.22 0.05 280);
-  --muted-foreground: oklch(0.7 0.03 280);
+  --muted-foreground: oklch(0.78 0.025 280);
   --accent: oklch(0.72 0.18 277);
   --accent-foreground: oklch(0.13 0.04 280);
   --destructive: oklch(0.65 0.22 25);
@@ -122,6 +122,39 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+  /* Consistent, visible focus ring for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-glow);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Skip-to-content link for keyboard users */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 @utility text-gradient {
