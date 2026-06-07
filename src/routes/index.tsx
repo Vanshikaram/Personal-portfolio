@@ -33,11 +33,12 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <div className="min-h-dvh bg-background text-foreground antialiased">
+      <a href="#main" className="skip-link">Skip to content</a>
       <PageLoader />
       <ScrollProgress />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Stats />

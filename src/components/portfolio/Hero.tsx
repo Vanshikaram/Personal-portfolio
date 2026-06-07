@@ -74,7 +74,7 @@ export function Hero() {
           <span className="inline-block w-[2px] h-5 sm:h-6 ml-1 bg-primary-glow align-middle animate-glow-pulse" />
         </p>
 
-        <p className="mt-5 text-base text-muted-foreground/90 max-w-xl animate-fade-up" style={{ animationDelay: "0.18s" }}>
+        <p className="mt-5 text-base text-muted-foreground max-w-xl animate-fade-up" style={{ animationDelay: "0.18s" }}>
           I design and build modern web experiences with a focus on clean code,
           thoughtful interactions, and performance.
         </p>
@@ -85,7 +85,7 @@ export function Hero() {
             className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow hover:shadow-glow-strong hover:-translate-y-0.5 active:scale-[0.98] transition-all"
           >
             View Projects
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </a>
           <div className="grid grid-cols-2 gap-3">
             <a
@@ -93,23 +93,24 @@ export function Hero() {
               download="Vanshika_Karamchandani_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Download Vanshika's resume (PDF, opens in new tab)"
               className="group inline-flex items-center justify-center gap-2 rounded-2xl glass px-5 py-3 text-sm font-semibold hover:border-primary/40 hover:-translate-y-0.5 transition-all"
             >
-              <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+              <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
               Resume
             </a>
             <a
               href="#contact"
               className="inline-flex items-center justify-center gap-2 rounded-2xl glass px-5 py-3 text-sm font-semibold hover:border-primary/40 hover:-translate-y-0.5 transition-all"
             >
-              <Mail className="w-4 h-4" />
+              <Mail className="w-4 h-4" aria-hidden="true" />
               Contact
             </a>
           </div>
         </div>
 
         {/* Code window mock */}
-        <div className="mt-14 w-full max-w-xl rounded-2xl glass p-1 shadow-elegant animate-fade-up" style={{ animationDelay: "0.34s" }}>
+        <div className="mt-14 w-full max-w-xl rounded-2xl glass p-1 shadow-elegant animate-fade-up" style={{ animationDelay: "0.34s" }} aria-hidden="true">
           <div className="rounded-[14px] bg-surface/90 p-5 text-left">
             <div className="flex items-center justify-between mb-4">
               <div className="flex gap-1.5">

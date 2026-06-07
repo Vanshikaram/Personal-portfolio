@@ -30,14 +30,14 @@ function useCountUp(target: number, start: boolean, duration = 1600) {
 function StatCard({ icon: Icon, value, suffix, label, start }: { icon: typeof Code2; value: number; suffix: string; label: string; start: boolean }) {
   const n = useCountUp(value, start);
   return (
-    <article className="bento-card p-7 text-center group">
-      <div className="mx-auto grid place-items-center h-12 w-12 rounded-xl bg-gradient-primary shadow-glow mb-4 group-hover:scale-110 transition-transform">
+    <article className="bento-card p-7 text-center group" aria-label={`${value.toLocaleString()}${suffix} ${label}`}>
+      <div aria-hidden="true" className="mx-auto grid place-items-center h-12 w-12 rounded-xl bg-gradient-primary shadow-glow mb-4 group-hover:scale-110 transition-transform">
         <Icon className="w-5 h-5 text-primary-foreground" />
       </div>
-      <p className="font-display text-4xl sm:text-5xl font-bold text-gradient tabular-nums">
+      <p aria-hidden="true" className="font-display text-4xl sm:text-5xl font-bold text-gradient tabular-nums">
         {n.toLocaleString()}{suffix}
       </p>
-      <p className="mt-2 text-sm text-muted-foreground">{label}</p>
+      <p aria-hidden="true" className="mt-2 text-sm text-muted-foreground">{label}</p>
     </article>
   );
 }

@@ -13,16 +13,16 @@ export function Footer() {
             <a
               key={label}
               href={href}
-              aria-label={label}
+              aria-label={`${label}${href.startsWith("http") ? " (opens in new tab)" : ""}`}
               target={href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className="grid place-items-center h-11 w-11 rounded-full border border-border bg-white/5 hover:border-primary/50 hover:text-primary-glow hover:-translate-y-0.5 hover:shadow-glow transition-all"
+              className="grid place-items-center h-11 w-11 rounded-full border border-border bg-surface-elevated/60 hover:border-primary/50 hover:text-primary-glow hover:-translate-y-0.5 hover:shadow-glow transition-all"
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4" aria-hidden="true" />
             </a>
           ))}
         </div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground/70">
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
           © {new Date().getFullYear()} Vanshika Karamchandani
         </p>
       </div>
