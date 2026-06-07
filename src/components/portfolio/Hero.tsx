@@ -1,4 +1,5 @@
 import { ArrowRight, Download, Mail, Sparkles } from "lucide-react";
+import resumeAsset from "@/assets/vanshika_resume.pdf.asset.json";
 import { useEffect, useState } from "react";
 
 const roles = [
@@ -88,8 +89,10 @@ export function Hero() {
           </a>
           <div className="grid grid-cols-2 gap-3">
             <a
-              href="/resume.pdf"
-              download
+              href={resumeAsset.url}
+              download="Vanshika_Karamchandani_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 rounded-2xl glass px-5 py-3 text-sm font-semibold hover:border-primary/40 hover:-translate-y-0.5 transition-all"
             >
               <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
