@@ -108,7 +108,7 @@ export function Projects() {
         </Reveal>
 
         <Reveal>
-          <div className="mb-10 flex flex-wrap gap-2">
+          <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects by technology">
             {allTech.map((t) => {
               const active = t === filter;
               return (
@@ -116,10 +116,11 @@ export function Projects() {
                   key={t}
                   type="button"
                   onClick={() => setFilter(t)}
+                  aria-pressed={active}
                   className={`rounded-full px-4 py-1.5 text-sm border transition-all ${
                     active
                       ? "bg-gradient-primary text-primary-foreground border-transparent shadow-glow"
-                      : "border-border bg-surface-elevated/60 text-muted-foreground hover:text-foreground hover:border-primary/50"
+                      : "border-border bg-surface-elevated/60 text-foreground hover:border-primary/50"
                   }`}
                 >
                   {t}
