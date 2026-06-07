@@ -133,30 +133,30 @@ export function Projects() {
         <div className="grid md:grid-cols-2 gap-5">
           {visible.map((p, i) => (
             <Reveal key={p.title} delay={(i % 2) * 100}>
-              <article className="bento-card overflow-hidden group flex flex-col h-full">
+              <article className="bento-card overflow-hidden group flex flex-col h-full" aria-labelledby={`proj-${i}-title`}>
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
                     src={p.image}
-                    alt={p.title}
+                    alt={`${p.title} project preview`}
                     width={1024}
                     height={640}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="absolute top-4 right-4">
                     <StatusBadge status={p.status} />
                   </div>
                 </div>
                 <div className="p-7 flex-1 flex flex-col">
-                  <h3 className="font-display text-2xl font-semibold mb-2">{p.title}</h3>
+                  <h3 id={`proj-${i}-title`} className="font-display text-2xl font-semibold mb-2">{p.title}</h3>
                   <p className="text-muted-foreground leading-relaxed mb-5">{p.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-6" aria-label="Technologies used">
                     {p.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-border bg-surface-elevated/60 px-3 py-1 text-xs text-muted-foreground"
+                        className="rounded-full border border-border bg-surface-elevated/60 px-3 py-1 text-xs text-foreground/80"
                       >
                         {t}
                       </span>
@@ -168,32 +168,44 @@ export function Projects() {
                         href={p.github}
                         target="_blank"
                         rel="noreferrer"
+                        aria-label={`${p.title} — view source on GitHub (opens in new tab)`}
                         className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-2 text-sm hover:border-primary/60 hover:text-primary-glow hover:-translate-y-0.5 transition-all"
                       >
-                        <Github className="w-4 h-4" />
+                        <Github className="w-4 h-4" aria-hidden="true" />
                         GitHub
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-surface-elevated/40 px-4 py-2 text-sm text-muted-foreground/60 cursor-not-allowed select-none">
-                        <Github className="w-4 h-4 opacity-40" />
+                      <button
+                        type="button"
+                        disabled
+                        aria-label={`${p.title} — GitHub repository not available yet`}
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/40 px-4 py-2 text-sm text-muted-foreground cursor-not-allowed"
+                      >
+                        <Github className="w-4 h-4 opacity-60" aria-hidden="true" />
                         GitHub
-                      </span>
+                      </button>
                     )}
                     {p.demo ? (
                       <a
                         href={p.demo}
                         target="_blank"
                         rel="noreferrer"
+                        aria-label={`${p.title} — open live demo (opens in new tab)`}
                         className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:shadow-glow-strong hover:scale-[1.04] active:scale-[0.98] transition-all"
                       >
-                        <ExternalLink className="w-4 h-4" />
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         Live Demo
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-surface-elevated/40 px-4 py-2 text-sm text-muted-foreground/60 cursor-not-allowed select-none">
-                        <ExternalLink className="w-4 h-4 opacity-40" />
+                      <button
+                        type="button"
+                        disabled
+                        aria-label={`${p.title} — live demo coming soon`}
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/40 px-4 py-2 text-sm text-muted-foreground cursor-not-allowed"
+                      >
+                        <ExternalLink className="w-4 h-4 opacity-60" aria-hidden="true" />
                         Coming Soon
-                      </span>
+                      </button>
                     )}
                   </div>
                 </div>
