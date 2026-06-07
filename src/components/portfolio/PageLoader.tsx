@@ -14,12 +14,15 @@ export function PageLoader() {
   if (gone) return null;
   return (
     <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading"
       className={`fixed inset-0 z-[100] grid place-items-center bg-background transition-opacity duration-500 ${
-        fade ? "opacity-0" : "opacity-100"
+        fade ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
       <div className="flex flex-col items-center gap-5">
-        <div className="relative h-16 w-16">
+        <div aria-hidden="true" className="relative h-16 w-16">
           <div className="absolute inset-0 rounded-full border-2 border-border" />
           <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-primary border-r-primary-glow animate-spin" />
           <div className="absolute inset-3 rounded-full bg-gradient-primary opacity-70 animate-glow-pulse" />
