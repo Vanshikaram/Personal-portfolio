@@ -110,7 +110,7 @@ export function Hero() {
         </div>
 
         {/* Code window mock */}
-        <div className="mt-14 w-full max-w-xl rounded-2xl glass p-1 shadow-elegant animate-fade-up" style={{ animationDelay: "0.34s" }}>
+        <div className="mt-14 w-full max-w-xl rounded-2xl glass p-1 shadow-elegant animate-fade-up" style={{ animationDelay: "0.34s" }} aria-hidden="true">
           <div className="rounded-[14px] bg-surface/90 p-5 text-left">
             <div className="flex items-center justify-between mb-4">
               <div className="flex gap-1.5">
