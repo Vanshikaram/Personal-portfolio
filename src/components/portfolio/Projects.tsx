@@ -58,17 +58,19 @@ function StatusBadge({ status }: { status: string }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border ${
         isLive
-          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+          ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300"
           : isProgress
-          ? "bg-amber-500/10 border-amber-500/30 text-amber-400"
-          : "bg-slate-500/10 border-slate-500/30 text-slate-400"
+          ? "bg-amber-500/15 border-amber-400/40 text-amber-200"
+          : "bg-slate-500/15 border-slate-400/40 text-slate-200"
       }`}
     >
       <span
+        aria-hidden="true"
         className={`inline-block h-1.5 w-1.5 rounded-full ${
-          isLive ? "bg-emerald-400 animate-pulse" : isProgress ? "bg-amber-400" : "bg-slate-400"
+          isLive ? "bg-emerald-300 animate-pulse" : isProgress ? "bg-amber-300" : "bg-slate-300"
         }`}
       />
+      <span className="sr-only">Status: </span>
       {status}
     </span>
   );
