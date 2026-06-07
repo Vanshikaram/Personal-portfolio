@@ -53,10 +53,18 @@ function Bar({ name, level, animate }: Skill & { animate: boolean }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-sm font-medium">{name}</span>
-        <span className="text-xs text-muted-foreground tabular-nums">{level}%</span>
+        <span className="text-sm font-medium" id={`skill-${name.replace(/\W+/g, "-")}`}>{name}</span>
+        <span className="text-xs text-muted-foreground tabular-nums" aria-hidden="true">{level}%</span>
       </div>
-      <div className="h-2 rounded-full bg-surface-elevated overflow-hidden border border-border">
+      <div
+        className="h-2 rounded-full bg-surface-elevated overflow-hidden border border-border"
+        role="progressbar"
+        aria-labelledby={`skill-${name.replace(/\W+/g, "-")}`}
+        aria-valuenow={level}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuetext={`${level} percent`}
+      >
         <div
           className="h-full rounded-full bg-gradient-primary shadow-glow transition-[width] duration-[1400ms] ease-out"
           style={{ width: animate ? `${level}%` : "0%" }}
